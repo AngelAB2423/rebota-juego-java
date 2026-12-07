@@ -1,0 +1,13 @@
+# Archivos compilados de Java
+bin/
+*.class
+*.jar
+
+# Archivos internos de Eclipse
+.settings/
+.classpath
+.project
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
