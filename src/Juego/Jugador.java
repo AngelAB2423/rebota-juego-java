@@ -22,12 +22,20 @@ public class Jugador {
 		this.teclado = teclado;
 	}
 
-	public void actualizar(int altoPantalla) {
+	public void actualizar(int altoPantalla, int anchoPantalla) {
 		if(teclado.arriba) {
 			y -= velocidad;
 		}
 		if(teclado.abajo) {
 			y +=velocidad;
+		}
+		
+		if(teclado.izquierda) {
+			x -= velocidad;
+		}
+		
+		if(teclado.derecha) {
+			x += velocidad;
 		}
 		
 		if(y < 0) {
@@ -36,11 +44,20 @@ public class Jugador {
 		if(y > altoPantalla - alto) {
 			y = altoPantalla - alto;
 		}
+		
+		if(x < 0) {
+			x = 0;
+		}
+		
+		if(x > anchoPantalla - ancho) {
+			x = anchoPantalla - ancho;
+		}
+		
 	}
 	
 	public void dibujar(Graphics2D g2) {
 		g2.setColor(color);
-		g2.fillRect(x, y, ancho, alto);
+		g2.fillOval(x, y, ancho, alto);
 	}
 
 	public int getAncho() {
