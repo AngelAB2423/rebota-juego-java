@@ -29,12 +29,14 @@ public class Teclado implements KeyListener{
 			abajo = true;
 		}
 		
-		if(codigo == KeyEvent.VK_D || codigo == KeyEvent.VK_RIGHT)
+		if(codigo == KeyEvent.VK_D || codigo == KeyEvent.VK_RIGHT) {
 			derecha = true;
-		
-		if(codigo == KeyEvent.VK_A || codigo == KeyEvent.VK_LEFT)
+		}
+			
+		if(codigo == KeyEvent.VK_A || codigo == KeyEvent.VK_LEFT) {
 			izquierda = true;
-		
+		}
+			
 		if(codigo == KeyEvent.VK_SPACE) {
 			espacio = true;
 		}
@@ -55,12 +57,14 @@ public class Teclado implements KeyListener{
 			abajo = false;
 		}
 		
-		if(codigo == KeyEvent.VK_D || codigo == KeyEvent.VK_RIGHT)
+		if(codigo == KeyEvent.VK_D || codigo == KeyEvent.VK_RIGHT) {
 			derecha = false;
+		}
 		
-		if(codigo == KeyEvent.VK_A || codigo == KeyEvent.VK_LEFT)
+		if(codigo == KeyEvent.VK_A || codigo == KeyEvent.VK_LEFT) {
 			izquierda = false;
-		
+		}
+			
 		if(codigo == KeyEvent.VK_SPACE) {
 			espacio = false;
 		}

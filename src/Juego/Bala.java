@@ -2,15 +2,16 @@ package Juego;
 
 import java.awt.Color;
 import java.awt.Graphics2D;
+import java.awt.Rectangle;
 
 public class Bala {
 	
 	private double x, y, vx, vy, velocidad;
 	private int ancho, alto;
 	private Color color;
+	private int tiempoGracia = 10;
 	
 	public Bala(double x, double y, double vx, double vy, double velocidad, int ancho, int alto, Color color) {
-		super();
 		this.x = x;
 		this.y = y;
 		this.velocidad = velocidad;
@@ -20,11 +21,16 @@ public class Bala {
 		
 		
 		/*
-		 * Calculos para ver donde va ir la bala
+		 * Calculos para ver donde va ir la bala Math.atan2 resta las coordenadas
+		 * del destino - las del origen, origen es la posicion el centro de nuesto
+		 * personaje para formar un triangulo rectangulo, y sacar el angulo exacto
+		 * en radianes hacia el raton.
+		 * 
+		 * 
 		 */
 		double angulo = Math.atan2(vy - y, vx - x);
-		this.vx = vx = Math.cos(angulo) * velocidad;
-		this.vy = vy = Math.sin(angulo) * velocidad;
+		this.vx = Math.cos(angulo) * velocidad;
+		this.vy = Math.sin(angulo) * velocidad;
 		
 	}
 	
@@ -34,6 +40,7 @@ public class Bala {
 		 * comparamos que la x sea menor o igual a 0, o que x sea mayor igual al ancho de la pantalla
 		 * menos el ancho de la bala, lo mismo con la y, esto para que no se salga del recuadro
 		 */
+		
 		x += vx;
 		y += vy;
 		
@@ -43,15 +50,21 @@ public class Bala {
 		if(y <= 0 || y >= altoPantalla - alto) {
 			vy = -vy;
 		}
+		
+		/*
+		 * Aqui haremos que la bala no tenga colision durante los primeros segundos
+		 * para que al salir del centro del personaje pueda tener como unos frames
+		 * de inmunidad para que no se muera solo al salir la bala
+		 */
+		if(tiempoGracia > 0) {
+			tiempoGracia--;
+		}
 	}
 	
 	public void dibujar(Graphics2D g2) {
 		g2.setColor(color);
 		g2.fillRect((int) x,(int) y, ancho, alto);
 	}
-	
-	
-	
 	
 	public double getX() {
 		return x;
@@ -67,22 +80,6 @@ public class Bala {
 
 	public void setY(double y) {
 		this.y = y;
-	}
-
-	public double getvx() {
-		return vx;
-	}
-
-	public void setvx(double vx) {
-		this.vx = vx;
-	}
-
-	public double getvy() {
-		return vy;
-	}
-
-	public void setvy(double vy) {
-		this.vy = vy;
 	}
 
 	public double getVelocidad() {
@@ -116,5 +113,34 @@ public class Bala {
 	public void setColor(Color color) {
 		this.color = color;
 	}
+	
+	public Rectangle getHitBox() {
+		return new Rectangle((int)x, (int)y, ancho, alto);
+	}
+
+	public double getVx() {
+		return vx;
+	}
+
+	public void setVx(double vx) {
+		this.vx = vx;
+	}
+
+	public double getVy() {
+		return vy;
+	}
+
+	public void setVy(double vy) {
+		this.vy = vy;
+	}
+
+	public int getTiempoGracia() {
+		return tiempoGracia;
+	}
+
+	public void setTiempoGracia(int tiempoGracia) {
+		this.tiempoGracia = tiempoGracia;
+	}
+	
 	
 }

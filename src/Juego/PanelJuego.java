@@ -17,7 +17,7 @@ public class PanelJuego extends JPanel implements Runnable{
 	
 	private Teclado teclado = new Teclado();
 	private Bala bala = null;
-	private Jugador jugador = new Jugador(50, 50, Color.WHITE, 40, 250, 6, teclado);
+	private Jugador jugador = new Jugador(50, 50, Color.ORANGE, 40, 250, 6, teclado);
 	
 	public PanelJuego() {
 		/* Coloco un tamaño preferido y lo dimensiono para que el JFrame
@@ -72,6 +72,19 @@ public class PanelJuego extends JPanel implements Runnable{
 			bala.actualizar(getWidth(), getHeight());
 			
 		}
+		
+		if(bala != null && bala.getTiempoGracia() == 0 && bala.getHitBox().intersects(jugador.getHitBox())) {
+			if(jugador.isEscudo()) {
+				bala.setVx(-bala.getVx() * 1.15);
+				bala.setVy(-bala.getVy() * 1.15);
+				bala.setTiempoGracia(15);
+				System.out.println("Escudo");
+			}else {
+				System.out.println("Has chocado!");
+			}
+			
+		}
+			
 		
 	}
 	
